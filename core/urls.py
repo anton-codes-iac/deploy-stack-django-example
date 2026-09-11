@@ -1,18 +1,11 @@
-import os
+from django.contrib import admin
 from django.urls import path
-from django.http import JsonResponse
+from django.http import HttpResponse
 
 def health_check(request):
-    return JsonResponse({"status": "OK"})
-
-def home(request):
-    db_host = os.environ.get('DB_HOST', 'No database connected')
-    return JsonResponse({
-        "message": "Hello from Django on AWS Fargate!", 
-        "db_host": db_host
-    })
+    return HttpResponse("OK - Fargate Container is Healthy")
 
 urlpatterns = [
-    path('health', health_check),
-    path('', home),
+    path('admin/', admin.site.urls),
+    path('', health_check),
 ]

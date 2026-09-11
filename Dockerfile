@@ -1,5 +1,8 @@
 FROM python:3.12-alpine
 
+# --- DevSecOps Patch: Upgrade Alpine system packages to clear OS-level CVEs ---
+RUN apk upgrade --no-cache
+
 # Prevent Python from writing .pyc files and buffer stdout for cleaner logs
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
@@ -31,7 +34,7 @@ RUN apk del .build-deps
 COPY --chown=appuser:appgroup . .
 
 USER appuser
-EXPOSE 8000
+EXPOSE 3000
 
 # Run Gunicorn using the dynamically injected WSGI module
-CMD ["gunicorn", "--bind", "0.0.0.0:8000", "--workers", "3", "core.wsgi:application"]
+CMD ["gunicorn", "--bind", "0.0.0.0:3000", "--workers", "3", "core.wsgi:application"]
