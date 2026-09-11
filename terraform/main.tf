@@ -102,6 +102,9 @@ resource "aws_ecs_task_definition" "app" {
       environment = [
         
         
+        { "name": "DB_HOST", "value": "${aws_db_instance.postgres.address}" },
+        { "name": "DB_PORT", "value": "5432" },
+        { "name": "DB_NAME", "value": "${aws_db_instance.postgres.db_name}" }
       ]
 
       # Dynamically map every secret key found in the local JSON file
@@ -113,7 +116,8 @@ resource "aws_ecs_task_definition" "app" {
           }
         ],
         [
-          
+          { "name": "DB_USER", "valueFrom": "${aws_db_instance.postgres.master_user_secret[0].secret_arn}:username::" },
+        { "name": "DB_PASSWORD", "valueFrom": "${aws_db_instance.postgres.master_user_secret[0].secret_arn}:password::" }
         ]
       )
       
